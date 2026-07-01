@@ -1,0 +1,15 @@
+services:
+  command-runner:
+    build: .
+    container_name: device-command-runner
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /home/appuser/.streamlit
+    security_opt:
+      - no-new-privileges:true
